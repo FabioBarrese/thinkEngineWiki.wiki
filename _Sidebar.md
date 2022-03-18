@@ -1,5 +1,5 @@
 # ThinkEngine Alpha
-1. [ThinkEngine](https://github.com/FabioBarrese/thinkEngineWiki/wiki/ThinkEngine---Alpha#thinkengine)
+1. [ThinkEngine](https://github.com/FabioBarrese/thinkEngineWiki/wiki#thinkengine)
 
 2. [Usage](https://github.com/FabioBarrese/thinkEngineWiki/wiki/ThinkEngine---Alpha#usage)
 
