@@ -29,8 +29,14 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Actua
 
 The main component of the framework are the **Brain(s)**. 
 #### There are two kinds of brain:
-* Reactive Brains are connected to the game scene using sensors and actuators.
-* On the other hand Planner Brains are connected to the game scene using sensors and plans.
+* Reactive Brains 
+* Planner Brains
+
+Reactive Brains and Planner Brains differ in the way they think, indeed the reasoning activity of the Reactive Brains generate **reactive actions** which can have immediate impact on the game scene, while the reasoning activity of the Planner Brains generate **Plans**, which, in the terminology of the ThinkEngine, are generic sets of actions to be executed in a programmable order. To better understand thinkEngine let's consider an analogy with the real world. The main character of the following example is Bob.
+#### Example:
+Bob is at home and wants to drink a cup of coffe. There is a bottle of water on the table (let's call it water_1) and another one on a mobile (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffe, walking as little as possibile.
+
+Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffe machine. the brain of Bob use these informations to generate a Plan. Let's go back to Unity, we can see Bob as a game character and the house of bob as the game world populated by game objects (e.g. water_1, water_2, coffe machine). The position of each object is an information that the relative sensor gives to the Bob's brain as input to think. The output of the thinking can be a sophisticated Plan (in this case we can say that the brain of Bob is a Planner Brain) or it can be a reactive action (for example "move to the right", in this case we can say that the brain of Bob is a Reactive Brain). This means that both Reactive Brains and Planner Brains use sensors to take informations from the game world as input of the reasoning activity, but their output is different, the first ones generate reactive Actions, the second ones produce Plans.
 
 ## Reactive Brains
 A Reactive Brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
