@@ -46,19 +46,8 @@ Bob knows his own position, the position of water_1, the position of water_2 and
 (in this case we can say that the brain of Bob is a Planner Brain) or it can be a reactive action, for example "take a step forward" (in this case we can say that the brain of Bob is a Reactive Brain). This means that both Reactive Brains and Planner Brains use sensors to take informations from the game world as input of the reasoning activity, but their output is different: the first ones generate reactive Actions, the second ones produce Plans.
 
 
-## Reactive Brains
-A Reactive Brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
-Each brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor, requests the brain's sensors data and feeds them in the ASP solver together with the encoding file(s). 
-Both sensors and actuators are generated (at run-time) based on their configurations defined at design-time. 
-**Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames.  In order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the amount of sensors instantiated and on the frame rate.
-In particular, *X* is computed at each frame by the **Sensors Manager**. The manager is also in charge of retrieving the sensors’ ASP mappings and of returning these values to some requesting brain. 
-**Actuators** are provided by the **Actuators Manager** with the decisions coming from the _reasoner_ layer. At some point a **Solver Executor** notifies the manager that an Answer Set A is available. Roughly speaking, A is the output of a reasoning job, and contains a set of logical assertions which encode actions to be executed. The actions appearing in A which are triggerable, depending on the Actuator configurations are then converted into modifications of property values in the game.
-
-> For ThinkEngine developers: in practice the manager checks which actuator of the corresponding brain can be triggered (this is done by checking the action triggering function chosen at design-time); the actuators that can be applied are provided with this AS; each actuator checks if the AS contains some literal corresponding to its properties; if there is some of them, the actual value of the logical assertion is set on the game logic. Both sensors and actuators managers run in the main Unity thread. 
-When a Solver Executor (running in an auxiliary thread) needs input facts, it requests these information first to the sensors manager and later to the actuators one. At each request the Solver Executor WAITS on a queue to receive what it needs. The two managers (Sensor and Actuator Manager) reply to these requests in the *Update* event.  Since sensors are updated in the *LateUpdate* event, while the Sensors Manager retrieves the sensors’ mapping in the *Update* one, there is an automatic synchronization of the main thread and the auxiliary ones.
-
-## Planner Brains
-A Planner Brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
+## Reactive Brain
+A brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
 Each brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor, requests the brain's sensors data and feeds them in the ASP solver together with the encoding file(s). 
 Both sensors and actuators are generated (at run-time) based on their configurations defined at design-time. 
 **Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames.  In order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the amount of sensors instantiated and on the frame rate.
