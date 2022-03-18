@@ -25,7 +25,7 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Actua
 
 # General Architecture
 
-![ThinkEngine's Architecture](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEngine_Architecture.JPG)
+![ThinkEngine's Architecture](https://github.com/FabioBarrese/thinkEngineWiki/blob/f414ff2b6dd083b6340b84c4162fbc7bbfd4ad41/ThinkEngineArchitecture.png)
 
 The main component of the framework are the **Brain(s)**. A brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
 Each brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor, requests the brain's sensors data and feeds them in the ASP solver together with the encoding file(s). 
