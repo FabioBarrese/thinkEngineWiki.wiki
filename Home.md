@@ -43,8 +43,7 @@ Bob knows his own position, the position of water_1, the position of water_2 and
 4. move the chair.
 5. take the bottle of water.
 
-(in this case we can say that the brain of Bob is a Planner Brain) or it can be a reactive action, for example "take a step forward" (in this case we can say that the brain of Bob is a Reactive Brain). This means that both Reactive Brains and Planner Brains use sensors to take informations from the game world as input of the reasoning activity, but their output is different: the first ones generate reactive Actions, the second ones produce Plans. The figure above shows the general architecture of thinkEngine, we can see three main area:
-* The green area
+(in this case we can say that the brain of Bob is a Planner Brain) or it can be a reactive action, for example "take a step forward" (in this case we can say that the brain of Bob is a Reactive Brain). This means that both Reactive Brains and Planner Brains use sensors to take informations from the game world as input of the reasoning activity, but their output is different: the first ones generate reactive Actions, the second ones produce Plans.
 
 
 ## Planner Brains
