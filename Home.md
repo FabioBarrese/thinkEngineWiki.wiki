@@ -34,12 +34,21 @@ The main component of the framework are the **Brain(s)**.
 
 Reactive Brains and Planner Brains differ in the way they think, indeed the reasoning activity of the Reactive Brains generate **reactive actions** which can have immediate impact on the game scene, while the reasoning activity of the Planner Brains generate **Plans**, which, in the terminology of the ThinkEngine, are generic sets of actions to be executed in a programmable order. To better understand thinkEngine let's consider an analogy with the real world. The main character of the following example is Bob.
 #### Example:
-Bob is at home and wants to drink a cup of coffe. There is a bottle of water on the table (let's call it water_1) and another one on a mobile (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffe, walking as little as possibile.
+Bob is at home and wants to drink a cup of coffe. There is a bottle of water on the table (let's call it water_1) and another one on the chair (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffe, walking as little as possibile.
 
-Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffe machine. the brain of Bob use these informations to generate a Plan. Let's go back to Unity, we can see Bob as a game character and the house of bob as the game world populated by game objects (e.g. water_1, water_2, coffe machine). The position of each object is an information that the relative sensor gives to the Bob's brain as input to think. The output of the thinking can be a sophisticated Plan (in this case we can say that the brain of Bob is a Planner Brain) or it can be a reactive action (for example "move to the right", in this case we can say that the brain of Bob is a Reactive Brain). This means that both Reactive Brains and Planner Brains use sensors to take informations from the game world as input of the reasoning activity, but their output is different, the first ones generate reactive Actions, the second ones produce Plans.
+Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffe machine. the brain of Bob use these informations to find the best solution of the problem. Let's go back to Unity, we can see Bob as a game character and the house of Bob as the game world populated by game objects (e.g. water_1, water_2, coffe machine). The position of each object is an information that the relative sensor gives to the Bob's brain as input to think. The output of the thinking can be a Plan, for example: 
+1. take a step forward.
+2. take a step to the right.
+3. take a step to the right.
+4. move the chair.
+5. take the bottle of water.
 
-## Reactive Brains
-A Reactive Brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
+(in this case we can say that the brain of Bob is a Planner Brain) or it can be a reactive action, for example "take a step forward" (in this case we can say that the brain of Bob is a Reactive Brain). This means that both Reactive Brains and Planner Brains use sensors to take informations from the game world as input of the reasoning activity, but their output is different: the first ones generate reactive Actions, the second ones produce Plans.
+
+
+## Planner Brains
+In this wiki I will focus my attention on Planner Brains, as if you understand how Planner Brains work you will certainly be able to use Reactive Brains as well.
+A Planner Brain is associated with a number of **sensors**, has one or more ASP encoding files and a triggering event for the reasoning task. 
 Each brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor, requests the brain's sensors data and feeds them in the ASP solver together with the encoding file(s). 
 Both sensors and actuators are generated (at run-time) based on their configurations defined at design-time. 
 **Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames.  In order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the amount of sensors instantiated and on the frame rate.
