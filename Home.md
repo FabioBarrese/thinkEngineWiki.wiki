@@ -32,7 +32,7 @@ The main component of the framework are the **Brain(s)**.
 * Reactive Brains 
 * Planner Brains
 
-Reactive Brains and Planner Brains differ in the way they think, indeed the reasoning activity of the Reactive Brains generate **reactive actions** which can have immediate impact on the game scene, while the reasoning activity of the Planner Brains generate **Plans**, which, in the terminology of the ThinkEngine, are generic sets of actions to be executed in a programmable order. To better understand thinkEngine let's consider an analogy with the real world. The main character of the following example is Bob.
+Reactive Brains and Planner Brains differ in the way they think, indeed the reasoning activity of the Reactive Brains generate **reactive actions** which can have immediate impact on the game scene, while the reasoning activity of the Planner Brains generate **Plans**, which, in the terminology of the ThinkEngine, **are generic sets of actions to be executed in a programmable order**. To better understand thinkEngine let's consider an analogy with the real world. The main character of the following example is Bob.
 #### Example:
 Bob is at home and wants to drink a cup of coffe. There is a bottle of water on the table (let's call it water_1) and another one on the chair (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffe, walking as little as possibile.
 
@@ -49,17 +49,25 @@ Bob knows his own position, the position of water_1, the position of water_2 and
 ## more details
 A brain is associated with a number of **sensors** and **actuators** (for Reactive ones), has one or more ASP encoding files and a triggering event for the reasoning task. 
 Each [Reactive|Planner] brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor, requests the brain's sensors data and feeds them in the ASP solver together with the encoding file(s). 
-Both sensors and actuators are generated (at run-time) based on their configurations defined at design-time. 
+Both sensors and actuators|plans are generated (at run-time) based on their configurations defined at design-time. 
 **Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames.  In order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the amount of sensors instantiated and on the frame rate.
 In particular, *X* is computed at each frame by the **Sensors Manager**. The manager is also in charge of retrieving the sensors’ ASP mappings and of returning these values to some requesting brain. 
 **Actuators** are provided by the **Actuators Manager** while Plans are provided by the **Plans Scheduler** with the decisions coming from the _reasoner_ layer. 
 
-> For Reactive Brains: At some point a **Solver Executor** notifies the manager that an Answer Set A is available. Roughly speaking, A is the output of a reasoning job, and contains a set of logical assertions which encode actions to be executed. The actions appearing in A which are triggerable, depending on the Actuator configurations are then converted into modifications of property values in the game.
+**Reactive Brain features**:
+* Reactive Brain receives as input sensors values (e.g. position of game objects) .
+* Reactive Brain returns as output actuators values which will change the game objects properties at runtime (e.g. position of game objects) .
 
-> For Planner Brains: Planning brains are grouped by game object. Each group has its own planning scheduler, which selects plans to be run, among those available, in order of priority.
-
-> For ThinkEngine developers: in practice the manager checks which actuator of the corresponding brain can be triggered (this is done by checking the action triggering function chosen at design-time); the actuators that can be applied are provided with this AS; each actuator checks if the AS contains some literal corresponding to its properties; if there is some of them, the actual value of the logical assertion is set on the game logic. Both sensors and actuators managers run in the main Unity thread. 
-When a Solver Executor (running in an auxiliary thread) needs input facts, it requests these information first to the sensors manager and later to the actuators one. At each request the Solver Executor WAITS on a queue to receive what it needs. The two managers (Sensor and Actuator Manager) reply to these requests in the *Update* event.  Since sensors are updated in the *LateUpdate* event, while the Sensors Manager retrieves the sensors’ mapping in the *Update* one, there is an automatic synchronization of the main thread and the auxiliary ones.
+**Planner Brain features**:
+* Planner Brain receives as input sensors values (e.g. position of game objects) .
+* the outcome of the reasoning activity of the Planner Brain is a _Plan_ .
+* a plan P is a list of actions [a<sub>1</sub>, . . . , a<sub>n</sub> ] which are supposed to be executed in the given sequence.
+* each action a<sub>i</sub>(1 ≤ i ≤ n) is equipped with a precondition function PC<sub>i</sub>().
+* The outcome of PC<sub>i</sub>() can be one of {ready, skip, wait, abort}, determining, respectively, whether a<sub>i</sub> is ready to be executed or it must be skipped, waited on or aborted, in this latter case causing to abort the whole plan.
+* At a given iteration in the game loop, P is executable if there is a minimum j for which PC<sub>j</sub>() is either ready or wait, and there is no k < j for which PC<sub>k</sub>() = abort.
+* The desired outcome of an action a<sub>i</sub> on the game scene is obtained implementing the Do<sub>i</sub>() function, whereas the function Done<sub>i</sub>() is be used to define when a<sub>i</sub> is completed, both Do<sub>i</sub>() and Done<sub>i</sub>() functions are implemented within the respective action script (see the figure above) .
+* Plans are associated to a priority value and, once generated by planning brains, they are submitted for execution to a scheduler.
+* Planning brains are grouped by game object. Each group has its own planning scheduler, which selects plans to be run, among those available, in order of priority.
 
 ## Reflection Layer
 This layer is in charge of translating back and forth from object data structure to logical assertion. Both Sensors and Actuators need to be configured at desig-time via a configuration component. Once that the configuration has been saved, it can be associated to some **Brain**. A brain is associated with a some sensor and actuator configurations, an ASP encoding file and a triggering condition for the reasoning task (more details will be given in next paragraphs). It is worth noting that sensors, actuators and brains can be configured even on GameObject that will be only instantiated at run-time. This is possibile only for Prefabs listed in the *Resources/Prefabs* folder.
