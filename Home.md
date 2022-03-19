@@ -36,7 +36,7 @@ Reactive Brains and Planner Brains differ in the way they think, indeed the reas
 #### Example:
 Bob is at home and wants to drink a cup of coffe. There is a bottle of water on the table (let's call it water_1) and another one on the chair (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffe, walking as little as possibile.
 
-Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffe machine. the brain of Bob use these informations to find the best solution of the problem. Let's go back to Unity, we can see Bob as a game character and the house of Bob as the game world populated by game objects (e.g. water_1, water_2, coffe machine). The position of each object is an information that the relative sensor gives to the Bob's brain as input to think. The output of the thinking can be a Plan, for example: 
+Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffe machine. the brain of Bob use these informations to find the best solution of the problem. Let's go back to Unity, we can see Bob as a game character and the house of Bob as the game world populated by game objects (e.g. water_1, water_2, coffe machine). The positions of the objects are informations that sensors gives to the Bob's brain as input to think. The output of the thinking can be a Plan, for example: 
 1. take a step forward.
 2. take a step to the right.
 3. take a step to the right.
