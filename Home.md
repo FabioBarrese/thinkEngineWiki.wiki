@@ -21,7 +21,7 @@ A first demo of a videogame using ThinkEngine can be found here: [Tower Defence]
 * Make sure that the dlv2 binary in the "Assets/StreamingAssets/lib" folder has executability access rights.
 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
-the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Actuator Brain_ script and the _Planner Brain_ script.
+the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Actuator Brain_ script (In this wiki Actuator Brain is synonymous of Reactive Brain) and the _Planner Brain_ script.
 
 # General Architecture
 
