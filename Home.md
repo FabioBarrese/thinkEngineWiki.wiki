@@ -70,7 +70,7 @@ In particular, *X* is computed at each frame by the **Sensors Manager**. The man
 * Planning brains are grouped by game object. Each group has its own planning scheduler, which selects plans to be run, among those available, in order of priority.
 
 ## Reflection Layer
-This layer is in charge of translating back and forth from object data structure to logical assertion. Both Sensors and Actuators need to be configured at desig-time via a configuration component. Once that the configuration has been saved, it can be associated to some **Brain**. A brain is associated with a some sensor and actuator configurations, an ASP encoding file and a triggering condition for the reasoning task (more details will be given in next paragraphs). It is worth noting that sensors, actuators and brains can be configured even on GameObject that will be only instantiated at run-time. This is possibile only for Prefabs listed in the *Resources/Prefabs* folder.
+This layer is in charge of translating back and forth from object data structure to logical assertion. Both Sensors and Actuators need to be configured at desig-time via a configuration component. Once that the configuration has been saved, it can be associated to some **Brain**. A Reactive Brain is associated with a some sensor and actuator configurations. A Planner Brain is associated with a some sensor configurations and a Planner Scheduler. A [Reactive|Planner] Brain is associated with an ASP encoding file and a triggering condition for the reasoning task (more details will be given in next paragraphs). It is worth noting that sensors, actuators and brains can be configured even on GameObject that will be only instantiated at run-time. This is possibile only for Prefabs listed in the *Resources/Prefabs* folder.
 
 ### Sensors
 Principal involved class: SensorConfiguration, MonoBehaviourSensorsManager, MonoBehaviourSensor
@@ -85,18 +85,25 @@ At run-time, instead, it manages the actual instantiation of the sensors. For ea
 #### MonoBehaviourSensor
 Sensors are implemented as MonoBehaviour. In the *LateUpdate* event, each sensor checks if it has to read the current value of the property to which it is attached. If it is a sensor attached to an element of a complex data structure and if when it is going to read the current value the corresponding data structure has less elements than the exepected, the sensor destroys itself.
 
-### Actuators
+### Actuators (for Actuator Brain only)
 Principal involved class: ActuatorConfiguration, MonoBehaviourActuatorsManager, MonoBehaviourActuator
-#### ActuatorConfiguration
+#### ActuatorConfiguration (for Actuator Brain only)
 When you want to change some property of a GameObject according to an Answer Set of an ASP program, you need to add, at design-time, an ActuatorConfiguration component to the GameObject. Once you choose the name of the configuration (that HAS to be UNIQUE in the game), you can graphically explore the properties hierarchy of the GameObject and you can choose the properties you want to manage whit the reasoner. At the moment, only basic object property are supported.
 
-#### MonoBehaviourActuatorsManager
+#### MonoBehaviourActuatorsManager (for Actuator Brain only)
 At design-time, when an actuator configuration is saved, a **MonoBehaviourActuatorsManager** component is automatically added to the GameObject. 
 At design-time, the manager is in charge of notifing the active brains of all the updates the occurs to the configuration of its owner GameObject.
 At run-time, instead, it manages the actual instantiation of the actuators. 
 
-#### MonoBehaviourActuator
+#### MonoBehaviourActuator (for Actuator Brain only)
 Actuators are implemented as MonoBehaviour. When an actuator is notified of the existence of an Answer Set coming from the brain to which the actuator is attached, it checks if the Answer Set contains a literal matching its logical assertion mapping. If this is the case, it updates the value of the property to which it is attached.
+
+### Plan Schedulers (for Planner Brain only)
+Principal involved class: Scheduler
+#### Scheduler (for Planner Brain only)
+At design-time, when a Planner Brain is added to the game object G, a **Scheduler** component is automatically added to G.
+At run-time, instead, the Plan Scheduler select and run generated plans (which in turn can act on the game scene)
+
 
 ## Reasoning Layer
 This layer is the part of the framework that runs in auxiliar threads. Indeed, at run-time each brain instantiates a new thread in which a *solver executor* runs. A solver executor starts a loop in which, as soon as the triggering condition is met, it gathers the input facts with a request to the **SensorsManager**. It also requests to the **ActuatorsManager** which are the actual instantiations of the actuators associated whit the invoking brain. This is needed since a brain could have an actuator associated to a Prefab that has not been instantiated in the game yet.
