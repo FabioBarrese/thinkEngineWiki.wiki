@@ -73,12 +73,7 @@ In particular, *X* is computed at each frame by the **Sensors Manager**. The man
 This layer is in charge of collecting, processing and executing reasoning jobs. A reasoning job J, in the form of an ASP specification S and a set of encoded sensor values F is elaborated by an answer set solver which produces decisions, encoded in the form of answer sets. Two types of decisions can be produced: deliberative one (i.e. plans) or reactive actions. These are respectively dealt with by the Planning Executors and the Reactive Executors which in turn submit reasoning jobs to the ASP solver.
 
 ## Information Passing Layer
-This layer is in charge of exchanging information between the **Reasoning Layer** and the **Reflection Layer**. 
-### Sensors Manager
-At run-time, during the *Update* event the **SensorsManager** decides at which frame the sensors must be updated. Moreover, in the same event, it checks if some *brain* is waiting for some input facts. If this is the case and if the sensors have been updated, it requests to the interested sensors their ASP mapping. Then it sets a field of the requesting brain with a string collecting all the logical assertions it needs.
-
-### Actuators Manager
-At run-time, during the *Update* event the **ActuatorsManager** provides the requesting brain with the information reguarding the actual instantiated GameObject. Moroever, when there are new Answer Sets coming from some *solver executor* it checks if the involved actuators have to be notified (checking the appling trigger chosen at design-time).
+This layer buffers data passing between the reasoning layer and the actual game state. Sensors correspond to parts of the game data structures which are visible from the reasoning layer. These are buffered in the sensor data store. On the other hand, actuators and plans data stores collect decisions taken by the reasoning layer and are used to modify the game state in the Unity run-time.
 
 ## Brain
 Brains can be configured both for GameObject existing at design-time and for GameObject instantiated from a Prefab a run-time. When configured for the latter type of GameObject, a brain has a limitation on the actuators to which it can be assigned. Indeed, a Prefab brain can act only on the actuators configured on the same Prefab to which the brain is attached. Moreover, for Prefabs you can choose if the each brain instantiated from the Prefab has to be associated with the same ASP encoding file or if each instatiation has its own file. When choosing the last option, make sure to name the ASP file after the name you will assign to the GameObject instantiation (do not use the default name of the GameObject!).
