@@ -122,7 +122,9 @@ At run-time, instead, the Plan Scheduler select and run generated plans (which i
 * The brain script will show you a predefined path in which to save one or more .asp files. All the .asp files matching the pattern in the _ASP Files Pattern_ field will be executed together when a reasoning task is triggered;
 * In the _Choose when to run the reasoner_ one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
 
-You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4).
+You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4). (for Reactive Brain only)
+
+A configuration demo for Planner Brains will be added soon.
 
 _**N.B.**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
 If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in your "Temp" system folder.
