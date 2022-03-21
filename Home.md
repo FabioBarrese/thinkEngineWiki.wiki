@@ -125,7 +125,7 @@ At run-time, instead, the Plan Scheduler select and run generated plans (which i
 You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4).
 
 _**N.B.**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
-If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in you "Temp" system folder.
+If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in your "Temp" system folder.
 
 For further clarification, you may send an email to angilica[at]mat.unical.it
 ## Program custom triggers.
